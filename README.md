@@ -2,6 +2,10 @@
 
 GISC 6363 final project. A web GIS app built with the ArcGIS Maps SDK for JavaScript 4.31. It maps CDC PLACES county estimates of obesity and 32 related health measures for all 254 Texas counties.
 
+**Live app:** https://eyasinpavel.github.io/texas-chronic-disease-explorer/
+
+CDC publishes no estimates for Loving County (population about 60), so it appears in gray as "No estimate".
+
 ## Files
 
 ```
