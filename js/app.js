@@ -339,7 +339,9 @@ async function init() {
       { layer: compareLayer, title: "" }
     ]
   });
-  view.ui.add(new Expand({ view, content: legend, expanded: true, expandTooltip: "Legend" }), "bottom-left");
+  // Open the legend by default only when the map is tall enough that it won't hide Texas.
+  const legendExpand = new Expand({ view, content: legend, expanded: view.height >= 480, expandTooltip: "Legend" });
+  view.ui.add(legendExpand, "bottom-left");
 
   // --- Non-lab widget 1: Swipe (compare two measures) ------------------------
   // Created only while compare mode is on: a Swipe bound to the view clips its
