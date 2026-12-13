@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Texas Chronic Disease Explorer</title>
+  <meta name="description" content="County-level chronic disease and risk-factor estimates for Texas (CDC PLACES), built with the ArcGIS Maps SDK for JavaScript." />
+
+  <link rel="stylesheet" href="https://js.arcgis.com/4.31/@arcgis/core/assets/esri/themes/light/main.css" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+    { "imports": { "@arcgis/core/": "https://js.arcgis.com/4.31/@arcgis/core/" } }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Texas Chronic Disease Explorer</h1>
+      <p class="sub">County estimates of chronic disease, risk behaviors and prevention for 254 Texas counties</p>
+    </div>
+    <button id="aboutBtn" onclick="document.getElementById('about').showModal()">About &amp; help</button>
+  </header>
+
+  <main>
+    <aside id="panel">
+      <section>
+        <h2>1. Choose measures</h2>
+        <label for="measureA"><span class="swatch a"></span>Measure A</label>
+        <select id="measureA"></select>
+        <label for="measureB"><span class="swatch b"></span>Measure B</label>
+        <select id="measureB"></select>
+        <div class="radios" role="radiogroup" aria-label="Prevalence type">
+          <label><input type="radio" name="ptype" value="c" checked /> Crude prevalence</label>
+          <label><input type="radio" name="ptype" value="a" /> Age-adjusted</label>
+        </div>
+        <p id="stateSummary" class="summary"></p>
+      </section>
+
+      <section>
+        <h2>2. Map view</h2>
+        <div id="modeTabs" class="tabs">
+          <button data-mode="single" class="active">Measure A</button>
+          <button data-mode="compare">Swipe A | B</button>
+          <button data-mode="relationship">A × B relationship</button>
+        </div>
+        <p id="swipeHint" class="hint" hidden>Drag the divider on the map. Left side shows A in orange, right side shows B in blue.</p>
+        <p id="bivarHint" class="hint" hidden>Each county is placed in a 3×3 grid by its A and B tercile. Counties in the darkest class (top-right cell of the legend grid) are high on both measures, so they are candidates for combined programs.</p>
+      </section>
+
+      <section>
+        <h2>3. Filter counties by Measure A</h2>
+        <div id="sliderDiv"></div>
+        <p id="filterSummary" class="summary"></p>
+        <button id="selectFiltered" class="secondary">Show these counties in the table</button>
+      </section>
+
+      <section>
+        <h2>4. Profile a region</h2>
+        <p class="hint">Draw a polygon, rectangle or circle, or drop a point to use a radius in miles.</p>
+        <label class="inline" for="bufferMiles">Radius for point tool (miles)
+          <input id="bufferMiles" type="number" min="1" max="500" value="50" />
+        </label>
+        <div id="sketchDiv"></div>
+        <div id="regionResult"></div>
+        <button id="clearRegion" class="secondary">Clear region</button>
+      </section>
+
+      <p id="dataSource" class="source"></p>
+    </aside>
+
+    <div id="mapCol">
+      <div id="viewDiv"></div>
+      <div id="tableBar">
+        <span>Attribute table: click a county on the map or a row here to select it</span>
+        <span>
+          <button id="csvBtn" class="secondary small">Download CSV</button>
+          <button id="toggleTable" class="secondary small">Hide table</button>
+        </span>
+      </div>
+      <div id="tableDiv"></div>
+    </div>
+  </main>
+
+  <div id="status" hidden></div>
+
+  <dialog id="about">
+    <h2>About this app</h2>
+    <p><b>Purpose.</b> Help county health departments, Texas DSHS regional staff, hospital community-benefit teams and policy
+      analysts see where obesity and related chronic conditions are most common. The app lets them compare two measures,
+      find counties in a chosen range, and summarize any region they draw.</p>
+    <p><b>Data.</b> CDC PLACES county estimates (GIS-friendly format, dataset i46a-9kgh). These are model-based estimates
+      built from BRFSS survey data and Census population data. They are estimates, not counts, and each comes with a 95%
+      confidence interval. County boundaries come from the U.S. Census Bureau.</p>
+    <p><b>How to use it.</b></p>
+    <ol>
+      <li>Pick Measure A and Measure B. Use crude prevalence for local burden and age-adjusted prevalence to compare counties with different age structures.</li>
+      <li>Switch the map between a single measure, a swipe comparison and a bivariate relationship map.</li>
+      <li>Drag the histogram handles to highlight counties within a range.</li>
+      <li>Draw an area, or drop a point with a radius, to get adult-weighted averages and estimated numbers of adults affected.</li>
+      <li>Click counties or table rows to select them, then download the selection as CSV.</li>
+    </ol>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>
