@@ -53,15 +53,16 @@ Then open http://localhost:8000.
 3. In the repository go to **Settings > Pages**, set **Source** to *Deploy from a branch*, choose `main` and `/ (root)`, and save.
 4. After a minute the app is live at `https://<your-username>.github.io/texas-chronic-disease-explorer/`.
 
-## Custom tools (not covered in the labs)
+## New widgets (four added; the assignment requires at least three)
 
-| Component | Use in the app |
+| Widget | Use in the app |
 |---|---|
 | `Swipe` | Compare Measure A and Measure B on one map |
-| `smartMapping/renderers/relationship` | 3x3 bivariate map of A × B |
-| `HistogramRangeSlider` + `smartMapping/statistics/histogram` | Filter counties by value with a `FeatureEffect` |
-| `Sketch` + `geometryEngine.geodesicBuffer` + spatial query | Profile a drawn region or a radius around a point |
+| `HistogramRangeSlider` (fed by `smartMapping/statistics/histogram`) | Filter counties by value with a `FeatureEffect` |
+| `Sketch` (with `geometryEngine.geodesicBuffer` and a spatial query) | Profile a drawn region or a radius around a point |
 | `FeatureTable` | Linked attribute table, selection, CSV export |
+
+Also added, but not counted as a widget: the `smartMapping/renderers/relationship` renderer for a 3x3 bivariate map of A × B.
 
 Also used: client-side `FeatureLayer` built from joined graphics, `Search` with a layer source, `Legend` in `Expand`, `Home`, `BasemapToggle`, a custom popup content function (value, 95% CI, gap to the Texas average, statewide rank).
 
